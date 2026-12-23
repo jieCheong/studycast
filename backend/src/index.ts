@@ -1,32 +1,44 @@
+import dotenv from "dotenv";
+dotenv.config();
 import { initSentry, Sentry } from "./lib/sentry";
+import { authSecret, resetDelivery } from "./lib/authConfig";
+authSecret();
+const deliver = resetDelivery();
 initSentry();
 
-import express, { Request, Response } from "express";
+import express, { Request, Response, NextFunction } from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import { pool } from "./db";
-import authRouter from "./routes/auth";
+import { createAuthRouter } from "./routes/auth";
 import { requireAuth, AuthRequest } from "./middleware/auth";
 import uploadRouter from "./routes/upload";
 import extractRouter from "./routes/extract";
 import youtubeRouter from "./routes/youtube";
 import historyRouter from "./routes/history";
 import profileRouter from "./routes/profile";
+import practiceRouter from "./routes/practice";
+import graphRouter from "./routes/graph";
+import tutorRouter from "./routes/tutor";
+import libraryRouter from "./routes/library";
 import jobsRouter from "./routes/jobs";
 import { logger } from "./lib/logger";
 import pinoHttp from "pino-http";
 import searchRouter from "./routes/search";
 import askRouter from "./routes/ask";
 
-dotenv.config();
 
-const app = express();
+export const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.set("trust proxy", 1);
 app.use(cors());
 app.use(express.json());
-app.use(pinoHttp({ logger }));
+// Express's default development error handler can include malformed JSON in logs.
+app.use((err: unknown, _req: Request, res: Response, next: NextFunction) => {
+  if (err instanceof SyntaxError) return res.status(400).json({ error: "Invalid JSON" });
+  next(err);
+});
+app.use(pinoHttp({ logger, wrapSerializers: false }));
 
 app.get("/health", (req: Request, res: Response) => {
     res.json({ status: "ok" });
@@ -42,12 +54,16 @@ app.get("/health-db", async (req: Request, res: Response) => {
     }
 });
 
-app.use("/api/auth", authRouter);
+app.use("/api/auth", createAuthRouter(deliver));
 app.use("/api/upload", uploadRouter);
 app.use("/api/extract", extractRouter);
 app.use("/api/youtube", youtubeRouter);
 app.use("/api/history", historyRouter);
 app.use("/api/profile", profileRouter);
+app.use("/api", graphRouter);
+app.use("/api", practiceRouter);
+app.use("/api", tutorRouter);
+app.use("/api", libraryRouter);
 app.use("/api/jobs", jobsRouter);
 app.use("/api/search", searchRouter);
 app.use("/api/ask", askRouter);
@@ -56,8 +72,9 @@ app.get("/api/me", requireAuth, (req: AuthRequest, res) => {
   res.json({ userId: req.userId });
 });
 
+if(require.main===module){
 process.on("unhandledRejection", (reason) => {
-  logger.error({ reason }, "Unhandled promise rejection");
+  logger.error({ err:reason }, "Unhandled promise rejection");
   Sentry.captureException(reason);
 });
 
@@ -71,3 +88,5 @@ Sentry.setupExpressErrorHandler(app);
 app.listen(PORT, () => {
     logger.info(`Server running on http://localhost:${PORT}`);
 });
+
+}

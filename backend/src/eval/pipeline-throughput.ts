@@ -1,10 +1,4 @@
-// The benchmark-only queue/worker below always run against local Redis, never production —
-// see PIPELINE_RESULTS.md for why (production Redis is Railway-internal and a real deployed
-// worker already consumes the real "ai-pipeline" queue name there). DATABASE_URL is left at
-// its default (production Neon), matching the retrieval eval's pattern: real rows, isolated
-// under a dedicated loadtest user, never touching real user data.
-process.env.REDIS_URL = "redis://localhost:6379";
-
+import "../scripts/blocked-live-run";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";

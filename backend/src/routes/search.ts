@@ -19,12 +19,13 @@ router.post("/", requireAuth, validateBody(searchSchema), async (req: AuthReques
 
     try {
         const uploadCheck = await pool.query(
-            "SELECT id FROM uploads WHERE id = $1 AND user_id = $2",
+            "SELECT u.index_status FROM uploads u JOIN sources s ON u.source_id=s.id WHERE u.id=$1 AND u.user_id=$2 AND s.archived_at IS NULL",
             [uploadId, userId]
         );
         if (uploadCheck.rows.length === 0) {
             return res.status(404).json({ error: "Upload not found"});
         }
+    if (uploadCheck.rows[0].index_status !== "ready") return res.status(422).json({error:"Source is not indexed yet"});
         const chunks = await retrieveRelevantChunks(uploadId, query, 5);
 
         return res.json({ query, results: chunks });

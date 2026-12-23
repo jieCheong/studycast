@@ -1,0 +1,266 @@
+.portfolio {
+  width: min(1100px, 92%);
+  margin: auto;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.portfolio header {
+  height: 80px;
+}
+.portfolio header span,
+.portfolio small,
+.portfolio .muted,
+.portfolio footer {
+  color: var(--sub);
+  font-size: 14px;
+}
+.portfolio svg.lucide {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.courseCover {
+  position: relative;
+  isolation: isolate;
+  border-radius: 22px;
+  background: var(--tint);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 202px;
+  padding: 32px 4%;
+}
+.courseCover div {
+  max-width: 49%;
+}
+.courseCover small,
+.demoSound small {
+  color: var(--violet);
+  font-weight: 600;
+}
+.courseCover h1 {
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  margin: 9px 0;
+}
+.courseCover p {
+  max-width: 410px;
+  font-size: 16px;
+}
+.terrain {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 51%;
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, black 18%);
+}
+.portfolio nav {
+  display: flex;
+  gap: clamp(10px, 3vw, 36px);
+  border-bottom: 1px solid var(--line);
+  margin: 12px 0 28px;
+}
+.portfolio nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sub);
+  padding: 15px 4px;
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.portfolio nav a[aria-current],
+.portfolio nav a:hover {
+  color: var(--violet);
+  border-color: currentColor;
+}
+.portfolio h2 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  margin-bottom: 4px;
+}
+.portfolio h3 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.tutorSample {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 5%;
+}
+.prompts {
+  display: grid;
+  margin-top: 18px;
+  gap: 5px;
+}
+.prompts button,
+.examples button {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border-radius: 12px;
+  padding: 13px;
+  color: var(--sub);
+}
+.prompts [aria-pressed="true"],
+.prompts button:hover,
+.examples button:hover {
+  background: var(--tint);
+  color: var(--violet);
+}
+.tutorSample article {
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.asked {
+  margin: 0 0 26px auto;
+  width: fit-content;
+  max-width: 93%;
+  background: var(--tint);
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+  font-size: 15px;
+}
+.tutorSample h3,
+.tutorSample summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+.tutorSample summary {
+  cursor: pointer;
+  color: var(--violet);
+  font-weight: 600;
+}
+.tutorSample details {
+  margin: 16px 0 26px;
+  font-size: 14px;
+}
+.tutorSample blockquote {
+  padding-left: 14px;
+  border-left: 3px solid var(--line);
+  color: var(--sub);
+}
+.tutorSample .btn {
+  font-size: 14px;
+}
+.examples button {
+  padding: 24px 16px;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  gap: 24px;
+}
+.examples button div {
+  flex: 1;
+}
+.examples button h3 {
+  color: var(--ink);
+}
+.examples button span {
+  color: var(--violet);
+  font-weight: 600;
+}
+.demoSound {
+  max-width: 760px;
+  margin: 40px auto;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.demoSound .deck {
+  margin: 26px 0;
+}
+.demoSound p {
+  margin: 10px 0 20px;
+}
+.portfolio footer {
+  margin: 44px 0 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.portfolio .knowledge > .muted {
+  margin-bottom: 18px;
+}
+@media (max-width: 720px) {
+  .portfolio header {
+    height: 64px;
+  }
+  .portfolio header span {
+    font-size: 12px;
+  }
+  .courseCover {
+    padding: 20px 20px 68px;
+    min-height: auto;
+  }
+  .courseCover div {
+    max-width: 100%;
+  }
+  .terrain {
+    width: 60%;
+    max-height: 87px;
+  }
+  .courseCover p {
+    font-size: 14px;
+    max-width: 95%;
+  }
+  .portfolio nav {
+    justify-content: space-between;
+    gap: 0;
+    margin: 4px 0 20px;
+  }
+  .portfolio nav a {
+    flex-direction: column;
+    gap: 4px;
+    font-size: clamp(11px, 3vw, 14px);
+    padding: 12px 2px;
+  }
+  .tutorSample {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .prompts {
+    display: flex;
+    overflow: auto;
+    scroll-snap-type: x proximity;
+    margin: 12px -4vw 0;
+    padding: 0 4vw 8px;
+  }
+  .prompts button {
+    flex: none;
+    width: 76vw;
+    scroll-snap-align: center;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid var(--line);
+  }
+  .tutorSample article {
+    font-size: 16px;
+  }
+  .tutorSample .btn {
+    padding: 10px;
+  }
+  .examples button {
+    gap: 12px;
+    padding: 20px 6px;
+  }
+}
+
+.portfolio .practiceStats small,
+.portfolio .priority small,
+.portfolio .conceptDetails small {
+  display: block;
+  font-size: 12px;
+}

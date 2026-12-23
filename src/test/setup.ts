@@ -1,3 +1,4 @@
+import { vi } from "vitest";
 import "@testing-library/jest-dom";
 
 Object.defineProperty(window, "matchMedia", {
@@ -13,3 +14,6 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: () => {},
   }),
 });
+
+vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("External test request blocked"); }));
+vi.stubGlobal("XMLHttpRequest", class { constructor() { throw new Error("External test request blocked"); } });

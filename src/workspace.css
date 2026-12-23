@@ -1,0 +1,458 @@
+.workspace {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.workspace aside {
+  flex: none;
+  overflow: hidden;
+  background: var(--wash);
+}
+.navigation {
+  width: 244px;
+  background: var(--wash);
+  height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 16px 18px;
+  gap: 36px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+}
+.workspace aside {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+}
+
+.navigation .brand {
+  padding-left: 12px;
+}
+.navigation nav {
+  overflow: auto;
+  flex: 1;
+}
+.navigation nav a,
+.tabs button {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  gap: 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--sub);
+  margin: 2px 0;
+}
+.navigation nav a.active,
+.tabs [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--violet);
+}
+.navigation nav a:hover,
+.entry:hover,
+.courseTile:hover {
+  color: var(--violet);
+}
+.navigation .between {
+  margin: 32px 0 6px 14px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.navigation > .row {
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0 10px;
+  font-size: 13px;
+}
+.workspace main {
+  min-width: 0;
+  flex: 1;
+  padding-bottom: 155px;
+}
+.workspace header {
+  border-bottom: 1px solid var(--line);
+  height: 78px;
+  padding: 0 4%;
+}
+.content {
+  max-width: 1090px;
+  margin: auto;
+  padding: 40px 6% 0;
+}
+.content > .between:first-child {
+  margin-bottom: 26px;
+}
+.workspace h1 {
+  font-size: clamp(31px, 3.1vw, 45px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
+.workspace h2,
+.workspace h3 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.workspace small,
+.formbox small {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+}
+.resume {
+  background: #eee8ff;
+  color: #231d35;
+  padding: 32px;
+  border-radius: 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.resume:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 32%;
+  z-index: -1;
+  background: url("/summit.webp") center 55% / cover;
+  mask-image: linear-gradient(90deg, transparent, black 60%);
+}
+.resume h2 {
+  font-size: 26px;
+  margin: 6px 0 24px;
+  max-width: 62%;
+}
+.resume small {
+  color: #51466b;
+  font-weight: 600;
+}
+.sectionHead {
+  margin: 38px 0 18px;
+}
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 20px;
+}
+.courseTile {
+  display: block;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: transform 0.22s;
+  height: 100%;
+}
+.courseTile:hover {
+  transform: translateY(-3px);
+}
+.courseTile > div:first-child {
+  height: 92px;
+  background: url("/summit.webp") center/cover;
+}
+.courseTile .between {
+  margin: 14px 18px 4px;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.courseTile small {
+  margin: 0 18px 16px;
+}
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+.symbol,
+.empty > svg {
+  color: var(--violet);
+  background: var(--tint);
+  padding: 12px;
+  border-radius: 12px;
+}
+.workspace .empty > svg {
+  width: 48px;
+  height: 48px;
+}
+.empty {
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 36px 16px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: var(--sub);
+}
+.empty h3 {
+  color: var(--ink);
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.formbox form,
+.formbox label,
+.drop {
+  display: grid;
+  gap: 10px;
+}
+.formbox form {
+  gap: 22px;
+}
+.formbox label {
+  font-weight: 550;
+}
+.formbox :is(select, input:not(.sr-only)),
+.source select {
+  max-width: 100%;
+  min-width: 0;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-weight: 400;
+}
+.formbox {
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.formbox .drop {
+  text-align: center;
+  justify-items: center;
+  cursor: pointer;
+  border: 1px dashed var(--violet);
+  border-radius: 14px;
+  padding: 32px 12px;
+  color: var(--violet);
+}
+.drop:focus-within,
+.drop:hover,
+.over {
+  background: var(--tint);
+}
+[role="alert"] {
+  color: #cf414e;
+  padding: 10px 0;
+}
+.progressbox {
+  min-width: 130px;
+  padding: 12px 0;
+  color: var(--violet);
+  text-transform: capitalize;
+}
+.rail {
+  height: 5px;
+  border-radius: 6px;
+  background: var(--line);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.rail div {
+  height: 100%;
+  background: var(--violet);
+}
+.studio,
+.dock {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  background: var(--paper);
+}
+.studio > .row,
+.dock > .row {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.studio img,
+.dock img {
+  width: 78px;
+  border-radius: 10px;
+}
+.studio .deck {
+  margin: 25px 0;
+}
+.studio details {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.studio summary {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+}
+.studio p {
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.8;
+  max-height: 40vh;
+  overflow: auto;
+  color: var(--sub);
+  margin-top: 15px;
+}
+.dock {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(830px, 95vw);
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 20px;
+}
+.dock > .row {
+  font-size: 15px;
+  min-width: 0;
+  flex: 1;
+}
+.dock a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dock img {
+  width: 44px;
+}
+.mini {
+  width: 68%;
+}
+.skeleton {
+  height: 165px;
+  margin: 25px;
+  border-radius: 16px;
+  background: var(--wash);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+@media (max-width: 800px) {
+  .workspace aside {
+    display: none;
+  }
+  .content {
+    padding: 28px 5% 0;
+  }
+  .workspace header {
+    height: 68px;
+  }
+  .courseGrid {
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .courseGrid > div {
+    min-width: 0;
+  }
+  .courseTile .between {
+    font-size: 15px;
+    margin: 12px;
+  }
+  .courseTile small {
+    margin: 12px;
+  }
+  .courseTile > div:first-child {
+    height: 68px;
+  }
+  .resume {
+    padding: 22px;
+  }
+  .resume h2 {
+    font-size: 21px;
+  }
+  .entry {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .source .entry {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .source .btn {
+    margin-left: 54px;
+    min-height: 38px;
+  }
+  .studio,
+  .dock {
+    padding: 14px;
+  }
+  .dock {
+    display: block;
+  }
+  .dock img {
+    width: 26px;
+  }
+  .mini {
+    width: 100%;
+    margin-top: 6px;
+  }
+  .workspace .deck .icon {
+    width: 28px;
+  }
+  .entry small {
+    font-size: 12px;
+  }
+  .workspace h2 {
+    font-size: 21px;
+  }
+  .courseTile svg {
+    display: none;
+  }
+}
+
+.courseTile div.art1 {
+  background: #d0ede2 url("/contour.svg") center/cover;
+}
+.courseTile div.art2 {
+  background: #fce2b8 url("/orbits.svg") center/cover;
+}
+.courseTile div.art3 {
+  filter: hue-rotate(55deg);
+  background-position: center 80%;
+}
+.content > .link {
+  display: block;
+  margin-bottom: 18px;
+  text-align: left;
+}
+.navigation {
+  padding-top: max(30px, env(safe-area-inset-top));
+}
+.courseTile small {
+  margin-top: auto;
+}
+.courseTile {
+  display: flex;
+  flex-direction: column;
+}
+.courseTile .between {
+  margin-bottom: 10px;
+}
+.track {
+  overflow: hidden;
+}
+.track:focus-within {
+  outline-offset: 2px;
+}
+.formbox form,
+.formbox label {
+  min-width: 0;
+}
+.workspace .row > span {
+  overflow-wrap: anywhere;
+}
+
+.workspace .tabs{flex-wrap:wrap}
+@media(max-width:600px){.workspace nav.tabs button{padding:9px 5px;font-size:13px}}

@@ -13,7 +13,7 @@ export default function ResetPassword() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const token = searchParams.get("token");
+  const token = new URLSearchParams(window.location.hash.slice(1)).get("token") ?? searchParams.get("token");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,9 +27,9 @@ export default function ResetPassword() {
     try {
       await api.resetPassword(token, password);
       toast({ title: "Password updated!", description: "You can now sign in with your new password." });
-      navigate("/auth");
-    } catch (error: any) {
-      toast({ title: "Error", description: error.message, variant: "destructive" });
+      navigate("/auth", { replace: true });
+    } catch (error) {
+      toast({ title: "Error", description: error instanceof Error ? error.message : "Request failed", variant: "destructive" });
     } finally {
       setLoading(false);
     }

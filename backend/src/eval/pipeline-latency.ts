@@ -1,8 +1,4 @@
-// Points DB/queue connections at the local docker-compose Postgres+Redis instead of
-// production, before any module that reads these env vars at import time gets loaded.
-process.env.DATABASE_URL = "postgresql://studycast:localdevpassword@localhost:5432/studycast";
-process.env.REDIS_URL = "redis://localhost:6379";
-
+import "../scripts/blocked-live-run";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";

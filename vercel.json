@@ -1,4 +1,9 @@
 {
+  "framework": "vite",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "build": { "env": { "VITE_PORTFOLIO": "true" } },
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

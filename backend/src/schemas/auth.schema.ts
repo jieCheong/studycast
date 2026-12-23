@@ -15,6 +15,6 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  token: z.string().min(1, "Token is required"),
+  token: z.string().regex(/^[a-f0-9]{64}$/, "Invalid or expired reset link"),
   newPassword: z.string().min(8, "Password must be at least 8 characters"),
 });

@@ -14,16 +14,21 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: studycast
-          POSTGRES_PASSWORD: localdevpassword
+          POSTGRES_USER: studycast_test
+          POSTGRES_PASSWORD: disposable
           POSTGRES_DB: studycast_test
         ports:
-          - 5432:5432
+          - 55432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd "pg_isready -U studycast_test -d studycast_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
+      redis:
+        image: redis:7
+        ports: ["56379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
 
     defaults:
       run:
@@ -36,23 +41,20 @@ jobs:
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
           cache-dependency-path: backend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run migrations on test database
-        run: npm run migrate:up
-        env:
-          DATABASE_URL: postgresql://studycast:localdevpassword@localhost:5432/studycast_test
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Run tests
-        run: npm run test
-        env:
-          DATABASE_URL: postgresql://studycast:localdevpassword@localhost:5432/studycast_test
-          JWT_SECRET: ci_test_jwt_secret
+      - run: npm run test:migrate
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - name: Frontend build and tests
+        working-directory: .
+        run: |
+          npm ci
+          npm run build
+          npm test

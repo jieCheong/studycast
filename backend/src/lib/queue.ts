@@ -1,3 +1,4 @@
+import { maxAttempts, retryDelay } from "./jobs";
 import { Queue } from "bullmq";
 import { redisConnection } from "./redis";
 
@@ -16,8 +17,15 @@ export const pipelineQueue = new Queue<PipelineJobData, any, string>("ai-pipelin
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   connection: redisConnection as any,
   defaultJobOptions: {
-    attempts: 2, // retry once on failure
-    removeOnComplete: { age: 3600 }, // clean up completed jobs after 1hr
-    removeOnFail: { age: 86400 }, // keep failed jobs for 24hr for debugging
+    attempts: maxAttempts,
+    backoff: { type: "exponential", delay: retryDelay },
+    // Durable history is in PostgreSQL. Never let a retained Redis ID
+    // obstruct redelivery after a crash between queue and SQL updates.
+    removeOnComplete: true,
+    removeOnFail: true,
   },
 });
+
+export async function publishJob(data: PipelineJobData) {
+  await pipelineQueue.add("process-pipeline", data, { jobId: data.jobId });
+}

@@ -1,3 +1,4 @@
+import "../scripts/blocked-live-run";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";

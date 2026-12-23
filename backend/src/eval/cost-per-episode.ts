@@ -1,3 +1,4 @@
+import "../scripts/blocked-live-run";
 // Reconstructs real per-episode cost from data already persisted by the throughput test's
 // 50 real jobs — no new API calls, no new logging. Chunking/retrieval/prompt-building are
 // deterministic, so the exact model inputs can be rebuilt from the real `chunks` and

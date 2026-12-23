@@ -1,0 +1,67 @@
+.lesson {
+  overflow-wrap: anywhere;
+}
+.lesson audio {
+  width: 100%;
+}
+.lesson textarea,
+.lesson .passage {
+  padding: 14px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 14px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+.lesson .passage[aria-current="true"] {
+  background: rgba(125, 90, 245, 0.1);
+  border-color: #886be6;
+}
+.lesson .passage small {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.lesson summary {
+  cursor: pointer;
+}
+.lesson .scene {
+  min-height: 0;
+}
+.lesson .btn {
+  padding: 10px 16px;
+  background: #6541d8;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+}
+.lesson .secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #9084ac;
+}
+.lesson .link {
+  text-decoration: underline;
+}
+.lesson form {
+  min-width: 0;
+}
+.lesson textarea {
+  resize: vertical;
+}
+
+.lesson label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lesson input[type="checkbox"] {
+  width: auto;
+}
+.lesson .passage:disabled {
+  opacity: 1;
+}
+.lesson .scene small {
+  display: block;
+  padding: 0 12px 8px;
+}

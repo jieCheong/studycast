@@ -22,19 +22,20 @@ router.post("/", requireAuth, validateBody(askSchema), async (req: AuthRequest, 
 
   try {
     const uploadCheck = await pool.query(
-      "SELECT id FROM uploads WHERE id = $1 AND user_id = $2",
+      "SELECT u.index_status FROM uploads u JOIN sources s ON u.source_id=s.id WHERE u.id=$1 AND u.user_id=$2 AND s.archived_at IS NULL",
       [uploadId, userId]
     );
     if (uploadCheck.rows.length === 0) {
       return res.status(404).json({ error: "Upload not found" });
     }
+    if (uploadCheck.rows[0].index_status !== "ready") return res.status(422).json({error:"Source is not indexed yet"});
 
     // The actual RAG step: retrieve only chunks relevant to THIS question
     const relevantChunks = await retrieveRelevantChunks(uploadId, question, 5);
 
     if (relevantChunks.length === 0) {
       return res.status(422).json({
-        error: "This document hasn't been processed for search yet. Try generating audio from it first.",
+        error: "This document hasn't been processed for search yet. Check source indexing status.",
       });
     }
 
@@ -83,6 +84,7 @@ Guidelines:
       answer,
       sourceChunks: relevantChunks.map((c) => ({
         chunkIndex: c.chunkIndex,
+        location: c.location,
         excerpt: c.chunkText.slice(0, 150) + "...",
         relevance: (1 - c.distance).toFixed(3), // convert distance to a more intuitive "relevance score"
       })),

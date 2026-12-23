@@ -1,3 +1,4 @@
+import "../scripts/blocked-live-run";
 import { Pool } from "pg";
 import OpenAI from "openai";
 import dotenv from "dotenv";

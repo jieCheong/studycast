@@ -1,19 +1,14 @@
 import { defineConfig } from "vitest/config";
-import { parse } from "dotenv";
-import { readFileSync } from "fs";
+import { createRequire } from "node:module";
 
-let testEnv: Record<string, string> = {};
-try {
-  testEnv = parse(readFileSync(".env.test", "utf-8"));
-} catch {
-  // .env.test not found — env vars must be set externally
-}
-
+const { isolatedEnv } = createRequire(import.meta.url)("./baseline.cjs");
 export default defineConfig({
+  envDir: false,
   test: {
     environment: "node",
+    include: ["src/**/*.test.ts"],
     setupFiles: ["./src/tests/setup.ts"],
-    testTimeout: 10000,
-    env: testEnv,
+    testTimeout: 15000,
+    env: isolatedEnv(process.env),
   },
 });

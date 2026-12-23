@@ -1,0 +1,41 @@
+.learning{background:var(--paper);color:var(--ink);padding:clamp(16px,3vw,32px);border-radius:20px;gap:22px}
+.learning h2{font-size:28px;letter-spacing:-.04em;margin-top:6px}
+.learnGrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:28px}
+.learnGrid section{min-width:0}
+.scene{border-radius:16px;border:1px solid var(--line);background:var(--wash);overflow:auto;min-height:235px;display:grid;align-items:center}
+.bars{position:relative;display:flex;align-items:end;gap:clamp(3px,1vw,12px);height:270px;padding:32px 6% 38px;min-width:max-content}
+.bars>div{flex:1;min-width:22px;position:relative;background:#c4b6f4;color:#251b48;border-radius:7px 7px 2px 2px;text-align:center;font-size:14px;transition:background .2s}
+.bars .hot{color:white;background:var(--solid)}
+.bars strong{position:relative;top:4px}
+.bars span{position:absolute;bottom:-25px;left:0;right:0;color:var(--sub);font-size:12px}
+.bars small{position:absolute;top:6px;right:10px}
+.transport{display:flex;justify-content:center;align-items:center;gap:12px;margin:16px auto}
+.transport button{min-width:32px;height:38px;display:grid;place-items:center}
+.transport .play{width:44px;height:44px}
+.transport svg,.learning summary svg{width:18px;height:18px}
+.transport select,.learning form input{background:var(--wash);border-radius:8px;padding:7px}
+.learning input[type=range]{flex:1;accent-color:var(--violet);cursor:pointer;min-width:0}
+.learning small,.counts{color:var(--sub);font-size:13px}
+.stepNote{margin:16px 0;font-size:17px;font-weight:550;line-height:1.45}
+.explain h3{font-size:17px;font-weight:650;margin-bottom:12px}
+.explain li{font:13px/1.6 ui-monospace,monospace;padding:8px;border-radius:7px;display:flex;gap:12px}
+.explain li span{opacity:.66}
+.explain [aria-current]{background:var(--tint);color:var(--violet);font-weight:bold}
+.counts{padding:16px 0;flex-wrap:wrap}
+.learning details{padding:12px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.learning summary{cursor:pointer;font-weight:600}
+.support summary{color:var(--violet)}
+.support svg{display:inline}
+.support blockquote{margin-top:10px;line-height:1.7}
+.learning form{display:grid;gap:10px;margin-top:12px}
+.learning form input{display:block;width:100%;border:1px solid var(--line)}
+@media(max-width:760px){.learnGrid{grid-template-columns:100%;gap:6px}.learning{gap:14px}.scene{min-height:185px}.bars{height:205px}.learning h2{font-size:24px}.transport{gap:7px;margin:10px auto}.stepNote{margin:12px 0}.explain li{padding:5px 8px}.learning .btn{font-size:13px}}
+
+.network{text-align:center;padding:12px;min-width:325px}
+.network svg{width:100%;height:auto;overflow:visible}
+.network text{text-anchor:middle;dominant-baseline:middle;font:600 16px "Segoe UI",sans-serif}
+.process{display:grid;justify-items:center;padding:18px;gap:24px}
+.process li{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 15px;width:90%;display:flex;gap:15px;position:relative;overflow-wrap:anywhere}
+.process li[aria-current]{background:var(--tint);border-color:var(--violet);color:var(--violet)}
+.process li:not(:last-child):after{content:"↓";position:absolute;top:100%;left:49%;color:var(--sub)}
+@media(max-width:760px){.learning{gap:10px}.learning .followActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.followActions .btn{width:100%;padding:4px 7px;line-height:1.25}.explain h3{display:none}.counts{padding:10px 0}.learning details{padding:9px 0}.bars{height:185px}.learning .explain li{font-size:12px;padding:4px 6px}.network{min-width:280px}.network text{font-size:18px}}

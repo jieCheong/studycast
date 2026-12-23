@@ -1,3 +1,4 @@
+import type { Span } from "./chunking";
 // Custom YouTube transcript fetcher using the InnerTube API.
 // Tries multiple client configurations so that if one is bot-checked or
 // returns no captions, the next one is attempted automatically.
@@ -62,20 +63,20 @@ export class YouTubeTranscriptError extends Error {
 
 export async function fetchYouTubeTranscript(
   videoId: string,
-  preferredLang?: string
+  preferredLang?: string, spans?: Span[]
 ): Promise<string> {
   const errors: string[] = [];
 
   for (const client of INNERTUBE_CLIENTS) {
     try {
-      const text = await fetchWithClient(videoId, client, preferredLang);
+      const text = await fetchWithClient(videoId, client, preferredLang, spans);
       if (text) return text;
       // null means no captions with this client — try the next one
-    } catch (err: any) {
+    } catch (err) {
       if (err instanceof YouTubeTranscriptError && err.code === "VIDEO_UNAVAILABLE") {
         throw err; // Genuinely private or deleted — no point retrying
       }
-      errors.push(`${client.clientName}: ${err.message}`);
+      errors.push(`${client.clientName}: ${err instanceof Error ? err.message : String(err)}`);
     }
   }
 
@@ -88,11 +89,12 @@ export async function fetchYouTubeTranscript(
 async function fetchWithClient(
   videoId: string,
   client: InnerTubeClient,
-  preferredLang?: string
+  preferredLang?: string, spans?: Span[]
 ): Promise<string | null> {
   let response: Response;
   try {
     response = await fetch(INNERTUBE_URL, {
+      signal: AbortSignal.timeout(20000),
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -115,18 +117,21 @@ async function fetchWithClient(
         racyCheckOk: true,
       }),
     });
-  } catch (err: any) {
+  } catch (err) {
     throw new YouTubeTranscriptError(
-      `Network error reaching YouTube: ${err.message}`,
+      `Network error reaching YouTube: ${err instanceof Error ? err.message : String(err)}`,
       "NETWORK_ERROR"
     );
   }
 
   if (!response.ok) return null;
 
-  let data: any;
+  let data: {
+    playabilityStatus?: { status?: string; reason?: string };
+    captions?: { playerCaptionsTracklistRenderer?: { captionTracks?: CaptionTrack[] } };
+  };
   try {
-    data = await response.json();
+    data = await response.json() as typeof data;
   } catch {
     return null;
   }
@@ -177,7 +182,7 @@ async function fetchWithClient(
   // Guard against SSRF — transcript URLs must come from YouTube
   try {
     const url = new URL(track.baseUrl);
-    if (!url.hostname.endsWith(".youtube.com")) return null;
+    if (url.protocol !== "https:" || !url.hostname.endsWith(".youtube.com")) return null;
   } catch {
     return null;
   }
@@ -185,6 +190,7 @@ async function fetchWithClient(
   let transcriptResponse: Response;
   try {
     transcriptResponse = await fetch(track.baseUrl, {
+      redirect: "error", signal: AbortSignal.timeout(20000),
       headers: {
         "User-Agent": client.userAgent,
         "Accept-Language": "en-US,en;q=0.9",
@@ -199,7 +205,7 @@ async function fetchWithClient(
   const xml = await transcriptResponse.text();
   if (!xml) return null;
 
-  return parseTranscriptXml(xml);
+  return parseTranscriptXml(xml, spans);
 }
 
 function decodeHtmlEntities(text: string): string {
@@ -218,32 +224,30 @@ function decodeHtmlEntities(text: string): string {
     );
 }
 
-function parseTranscriptXml(xml: string): string {
-  const texts: string[] = [];
-
-  // srv3 format: <p t="ms" d="ms">...<s>word</s>...</p>
-  const pMatches = [
-    ...xml.matchAll(/<p\s+t="(\d+)"\s+d="(\d+)"[^>]*>([\s\S]*?)<\/p>/g),
-  ];
-  if (pMatches.length > 0) {
-    for (const m of pMatches) {
-      const inner = m[3];
-      const sMatches = [...inner.matchAll(/<s[^>]*>([^<]*)<\/s>/g)];
-      const raw =
-        sMatches.length > 0
-          ? sMatches.map((s) => s[1]).join("")
-          : inner.replace(/<[^>]+>/g, "");
-      const decoded = decodeHtmlEntities(raw.trim());
-      if (decoded) texts.push(decoded);
+export function parseTranscriptXml(xml:string, spans?:Span[]):string {
+  let text="";
+  for (const m of xml.matchAll(/<(p|text)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const value=decodeHtmlEntities(m[3].replace(/<[^>]+>/g,"")).replace(/\s+/g," ").trim();
+    if (!value) continue;
+    if (text) text+=" ";
+    const start=text.length;
+    text+=value;
+    const classic=m[1]==="text";
+    const attributes = new Map<string,string>();
+    for (const attr of m[2].matchAll(/\s+([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
+      attributes.set(attr[1],attr[2] ?? attr[3]);
     }
-    return texts.join(" ").replace(/\s+/g, " ").trim();
+    const milliseconds = (name:string) => {
+      const raw=attributes.get(name);
+      if (!raw || !/^\d+(?:\.\d+)?$/.test(raw)) return undefined;
+      const ms=Number(raw)*(classic?1000:1);
+      return Number.isFinite(ms) ? ms : undefined;
+    };
+    const startMs=milliseconds(classic?"start":"t");
+    const duration=milliseconds(classic?"dur":"d");
+    if (startMs!==undefined) {
+      spans?.push({start,end:text.length,startMs,endMs:duration===undefined?undefined:startMs+duration});
+    }
   }
-
-  // Classic format: <text start="s" dur="s">content</text>
-  const textMatches = [...xml.matchAll(/<text[^>]*>([^<]*)<\/text>/g)];
-  for (const m of textMatches) {
-    const decoded = decodeHtmlEntities(m[1].trim());
-    if (decoded) texts.push(decoded);
-  }
-  return texts.join(" ").replace(/\s+/g, " ").trim();
+  return text;
 }

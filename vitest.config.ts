@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 
 export default defineConfig({
+  envDir: path.resolve(__dirname, "src/test"),
+  define: { "import.meta.env.VITE_API_URL": JSON.stringify("") },
   plugins: [react()],
   test: {
     environment: "jsdom",
