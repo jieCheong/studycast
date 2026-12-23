@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🎧 StudyCast AI
+# StudyCast 2.0
 
-**Generate narrated study audio from documents, videos and YouTube captions.**
+**[Try the standalone demo](https://studycast-livid.vercel.app/demo) · [Home](https://studycast-livid.vercel.app)**
 
-StudyCast converts documents, lecture videos and YouTube captions into podcast-style audio. An authenticated API also supports text questions about a single indexed document. Voice queries and dashboard chat are unavailable.
+Explore plate tectonics through a sample tutor conversation, simulations, a knowledge graph, practice questions and a prerecorded audio lesson. No account is required.
 
 [![Live App](https://img.shields.io/badge/Live%20App-studycast--livid.vercel.app-6D5EF8?style=flat-square&logo=vercel&logoColor=white)](https://studycast-livid.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6D5EF8?style=flat-square)](LICENSE)
@@ -18,7 +18,17 @@ StudyCast converts documents, lecture videos and YouTube captions into podcast-s
 
 <br/>
 
-## Screenshots
+## Public portfolio demo
+
+Vercel serves a static build with `VITE_PORTFOLIO=true` set in `vercel.json`. Tutor answers and citations come from a synthetic course. The simulations run locally, and practice updates mastery estimates from your answers in memory. Reloading resets practice. Account access, uploads and live generation are offline.
+
+To run the same demo locally, use Node.js 22.x, run `npm ci --include=dev`, set `VITE_PORTFOLIO=true` in your shell and run `npm run dev`. Open [the local demo](http://localhost:8080/demo). No API credentials, database, queue or cloud storage are required.
+
+## Full-stack application
+
+The repository also includes the authenticated dashboard, course and source management, source-grounded tutor with conversation history, visualizations, knowledge graphs, adaptive practice and audio generation. These services are separate from the public demo. The architecture and development instructions below describe the full stack.
+
+### Earlier full-stack screenshots
 
 <table>
 <tr>
@@ -75,11 +85,7 @@ The result view pairs the generated audio — with speed control and MP3 downloa
 
 <br/>
 
-## Why this exists
-
-The dashboard turns study material into narrated lessons. Authenticated single-document search and Q&A are API-only. The dashboard has no chat UI or conversation history.
-
-## How it works
+## Full-stack ingestion and audio
 
 1. The API buffers PDF, PPTX, DOCX, MP4, MOV or WebM uploads (25 MB server limit) and writes them to S3. Only playback uses presigned links.
 2. File and YouTube submissions schedule independent ingestion. The worker runs OfficeParser, Whisper or caption retrieval, stores the complete extraction within configured limits, and publishes a verified index. Audio requests wait for ingestion.
@@ -97,7 +103,7 @@ The dashboard turns study material into narrated lessons. Authenticated single-d
 | **Queue / Cache** | Redis, BullMQ |
 | **AI / ML** | OpenAI Whisper (ASR), GPT-4o-mini, OpenAI TTS, OpenAI Embeddings |
 | **Storage** | AWS S3 (presigned URLs) |
-| **Mobile** | Capacitor (Android), published to Google Play |
+| **Mobile** | Capacitor (Android) |
 | **Infra** | Docker, Railway, Vercel, GitHub Actions CI |
 | **Observability** | Sentry, Pino structured logging |
 | **Testing** | Vitest, mocked AI provider calls, CI-integrated Postgres service container |
@@ -125,7 +131,9 @@ Backend Vitest ignores dotenv files and rejects conflicting exported settings. T
 
 See [isolated hardening checks](backend/src/eval/HARDENING.md) for the full HTTP suite, legacy upgrade rehearsal, offline benchmarks and proposed provider budget.
 
-## Development
+## Full-stack development
+
+Unset `VITE_PORTFOLIO` or set it to `false` for local full-stack development. Keep the public Vercel build in portfolio mode.
 
 Use the example files as templates for new local configurations. Preserve existing files and check their targets first. For a local frontend, set VITE_API_URL to an empty string in .env.local and run npm run dev (port 8080, /api proxy to port 3001). For an independently configured development backend, supply a dedicated development database, Redis and JWT secret in backend/.env. From backend run npm run migrate:up, npm run dev and npm run worker in separate steps. The normal app uses real service clients and generation may incur charges. Test mocks apply only to Vitest.
 
